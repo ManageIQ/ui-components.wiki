@@ -19,3 +19,5 @@ The `bower version` step is roughly equivalent to:
   * `git tag v1.2.3` (1.2.3 being the version).
 
 The `npm version` step OTOH simply updates `package.json`, while the `npm publish` step uploads the current state to the npm registry.
+
+You need to `npm login` the first time you're doing `npm publish` from your machine.
