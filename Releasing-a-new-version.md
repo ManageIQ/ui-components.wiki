@@ -4,7 +4,7 @@ To release a new version with only bugfixes, please increment the `patch` versio
 
 ```
 npm version # can be `minor` or `patch` or `major` or explicitly the new version number
-npm publish
+npm publish --access public
 bower version minor # can be `minor` or `patch` or `major` or explicitly the new version number
 git push
 git push --tags
