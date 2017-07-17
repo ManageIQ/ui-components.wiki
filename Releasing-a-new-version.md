@@ -21,3 +21,9 @@ The `bower version` step is roughly equivalent to:
 The `npm version` step OTOH simply updates `package.json`, while the `npm publish` step uploads the current state to the npm registry.
 
 You need to `npm login` the first time you're doing `npm publish` from your machine.
+
+---
+
+Bower dev version since https://github.com/ManageIQ/ui-components/pull/83 , until travis is working.
+
+After merging a PR, you can pull master, run `ci/bower-dev.sh` and manually push the resulting `bower-dev` branch to upstream. That should not be needed once Travis can do it by itself.
