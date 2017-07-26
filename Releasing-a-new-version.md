@@ -3,9 +3,15 @@ Right now, we release both `bower` and `npm` versions, the repository is registe
 To release a new version with only bugfixes, please increment the `patch` version, if there is a potential for breakage, release with incremented `minor` version.
 
 ```
-npm version # can be `minor` or `patch` or `major` or explicitly the new version number
+npm version patch # can be `minor` or `patch` or `major` or explicitly the new version number
 npm publish --access public
-bower version minor # can be `minor` or `patch` or `major` or explicitly the new version number
+
+bower version patch # can be `minor` or `patch` or `major` or explicitly the new version number
+git tag rm v1.2.3  # manually remove the new tag
+git reset HEAD~2   # remove those 2 new commits
+git commit -a -m 'v1.2.3' # manually create it, merging both the npm and the bower change
+git tag v1.2.3     # recreate the tag
+
 git push
 git push --tags
 ```
