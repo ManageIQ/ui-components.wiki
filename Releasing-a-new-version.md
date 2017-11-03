@@ -1,22 +1,61 @@
-Right now, we release both `bower` and `npm` versions, the repository is registered as `manageiq-ui-components` in both registries.
+Right now, we mostly release only `npm` versions, under the `@manageiq/ui-components` name.
+We do however need an ocassional `bower` release (for the purpose of the Gaprindashvili release), registered as `manageiq-ui-components`.
 
-To release a new version with only bugfixes, please increment the `patch` version, if there is a potential for breakage, release with incremented `minor` version.
+(For master, a `bower-dev` branch is automatically updated (by travis) to track master.)
+
+---
+
+We do follow semver => to release a new version with only bugfixes, please increment the `patch` version, if there is a potential for breakage, release with incremented `minor` version, major changes warrant a `major` version.
+
+
+### Releasing with just npm:
 
 ```
+# be on master in current state, have ManageIQ/ui-components as the upstream remote
 npm version patch # can be `minor` or `patch` or `major` or explicitly the new version number
-npm publish --access public
+npm publish
+git push upstream master:master
+git push upstream --tags
+```
 
-bower version patch # can be `minor` or `patch` or `major` or explicitly the new version number
-git tag rm v1.2.3  # manually remove the new tag
-git reset HEAD~2   # remove those 2 new commits
-git commit -a -m 'v1.2.3' # manually create it, merging both the npm and the bower change
-git tag v1.2.3     # recreate the tag
+### Releasing both npm & bower:
 
-git push
-git push --tags
+```
+# on master
+# assuming TAG=v1.0.0 - the tag npm&bower create for the newly created version
+
+npm version patch|minor|major
+git tag -d $TAG # remove the just created tag
+bower version patch|minor|major
+git tag -d $TAG # remove the just created tag
+git rebase -i HEAD~2 # squash the 2 commits together
+
+# now we have 1 version-update commit for both npm & bower, but without bower-required built files
+# we'll push this one to master, but not tag it
+
+git push origin master
+npm publish
+
+# bower needs the tagged commit to contain the built files - creating a tagged leaf for that
+
+git checkout -b tmp	# temporary local branch for the bower commit
+rm -rf dist
+yarn run build
+
+git add -f dist/css/ui-components.css dist/css/ui-components.css.map
+git add -f dist/js/ui-components.js dist/js/ui-components.js.map
+git commit -m "bower build for $TAG"
+
+git tag $TAG # create the tag on the bower commit
+git checkout master
+
+git push origin --tags
+git branch -D tmp	# clean up
 ```
 
 The pushing needs to go upstream :).
+
+--- 
 
 The `bower version` step is roughly equivalent to:
 
