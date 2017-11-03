@@ -21,7 +21,7 @@ git push upstream --tags
 ### Releasing both npm & bower:
 
 ```
-# on master
+# be on master in current state, have ManageIQ/ui-components as the upstream remote
 # assuming TAG=v1.0.0 - the tag npm&bower create for the newly created version
 
 npm version patch|minor|major
@@ -33,7 +33,7 @@ git rebase -i HEAD~2 # squash the 2 commits together
 # now we have 1 version-update commit for both npm & bower, but without bower-required built files
 # we'll push this one to master, but not tag it
 
-git push origin master
+git push upstream master
 npm publish
 
 # bower needs the tagged commit to contain the built files - creating a tagged leaf for that
@@ -49,11 +49,9 @@ git commit -m "bower build for $TAG"
 git tag $TAG # create the tag on the bower commit
 git checkout master
 
-git push origin --tags
+git push upstream --tags
 git branch -D tmp	# clean up
 ```
-
-The pushing needs to go upstream :).
 
 --- 
 
