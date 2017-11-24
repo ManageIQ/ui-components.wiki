@@ -1,5 +1,5 @@
 Right now, we mostly release only `npm` versions, under the `@manageiq/ui-components` name.
-We do however need an ocassional `bower` release (for the purpose of the Gaprindashvili release), registered as `manageiq-ui-components`.
+We do however need an ocassional `bower` release (any change that needs to go to Gaprindashvili needs a bower release - documented in [Getting-UI-components-updates-backported-to-Gaprindashvili](https://github.com/ManageIQ/ui-components/wiki/Getting-UI-components-updates-backported-to-Gaprindashvili)), registered as `manageiq-ui-components`.
 
 (For master, a `bower-dev` branch is automatically updated (by travis) to track master.)
 
