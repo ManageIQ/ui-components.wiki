@@ -23,6 +23,7 @@ git push upstream --tags
 ```
 # be on master in current state, have ManageIQ/ui-components as the upstream remote
 # assuming TAG=v1.0.0 - the tag npm&bower create for the newly created version
+# Note: if the bower & npm versions are out of sync, you need to take care to move the bower version forward to match npm's.
 
 npm version patch|minor|major
 git tag -d $TAG # remove the just created tag
