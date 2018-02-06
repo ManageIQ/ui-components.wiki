@@ -29,9 +29,11 @@ git push upstream --tags
 
 npm version patch|minor|major
 git tag -d $TAG # remove the just created tag
-bower version patch|minor|major
+bower version $TAG
 git tag -d $TAG # remove the just created tag
 git rebase -i HEAD~2 # squash the 2 commits together
+
+# edit bower.json, change the version field, commit --amend
 
 # now we have 1 version-update commit for both npm & bower, but without bower-required built files
 # we'll push this one upstream, but not tag it
