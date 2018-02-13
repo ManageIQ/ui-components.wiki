@@ -13,6 +13,7 @@ We do follow semver => to release a new version with only bugfixes, please incre
 ```
 # be on master in current state, have ManageIQ/ui-components as the upstream remote
 npm version patch # can be `minor` or `patch` or `major` or explicitly the new version number
+yarn
 npm publish
 git push upstream master:master
 git push upstream --tags
@@ -39,7 +40,7 @@ git rebase -i HEAD~2 # squash the 2 commits together
 # we'll push this one upstream, but not tag it
 
 git push upstream gaprindashvili
-npm install
+yarn
 npm publish
 
 # bower needs the tagged commit to contain the built files - creating a tagged leaf for that
