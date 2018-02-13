@@ -39,6 +39,7 @@ git rebase -i HEAD~2 # squash the 2 commits together
 # we'll push this one upstream, but not tag it
 
 git push upstream gaprindashvili
+npm install
 npm publish
 
 # bower needs the tagged commit to contain the built files - creating a tagged leaf for that
