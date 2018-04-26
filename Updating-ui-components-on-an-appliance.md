@@ -92,3 +92,22 @@ npm install @manageiq/ui-components@1.0.25
 
 TODO .. building in ops & service
 TODO copying stuff to manageiq
+```
+**manageiq-ui-classic**
+
+ui-components are installed via bower, and used through the rails asset pipeline (no webpack involved).. so, the relevant file is 
+
+`manageiq-ui-classic/vendor/assets/bower_components/manageiq-ui-components/dist/js/ui-components.js`
+
+and then `rake assets:precompile` needs to happen, so that the file ends up as a part of `manageiq/public/assets/application-$HASH.js` (and `.sprockets-manifest.json` is updated, not sure if this affects any other files if they haven't changed).
+
+
+
+**manageiq-ui-service**
+
+ui-components are installed via yarn, the file is
+
+`manageiq-ui-service/node_modules/@manageiq/ui-components/dist/js/ui-components.js`
+
+and then `yarn run build` needs to happen so that the file ends up as a part of `manageiq/public/ui/service/js/app-$HASH.js` (and `../index.html` is updated - the app.css hash *will* also change in there so need to make sure the referenced file exists).
+```
