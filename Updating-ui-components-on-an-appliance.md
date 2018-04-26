@@ -90,24 +90,29 @@ npm install @manageiq/ui-components@1.0.25
 
 ### Compiling the assets for the UIs
 
-TODO .. building in ops & service
-TODO copying stuff to manageiq
+Assuming both ui-classic and ui-service are using a new version now, we just need to compile the UIs so they end up in manageiq.
+
+
+#### Ops UI
+
+Ops UI is using bower + the asset pipeline for ui-components, no webpack in the process. 
+
+So, once `bower_components` is updated with the right version, you just have to..
+
 ```
-**manageiq-ui-classic**
+cd manageiq/
+bundle exec rake assets:precompile # Or evm:compile_assets
+bundle exec rake evm:restart
+```
 
-ui-components are installed via bower, and used through the rails asset pipeline (no webpack involved).. so, the relevant file is 
-
-`manageiq-ui-classic/vendor/assets/bower_components/manageiq-ui-components/dist/js/ui-components.js`
-
-and then `rake assets:precompile` needs to happen, so that the file ends up as a part of `manageiq/public/assets/application-$HASH.js` (and `.sprockets-manifest.json` is updated, not sure if this affects any other files if they haven't changed).
-
+(The files ends up as a part of `manageiq/public/assets/application-$HASH.js` and `manageiq/public/assets/application-$HASH.css`.)
 
 
-**manageiq-ui-service**
+#### Service UI
 
-ui-components are installed via yarn, the file is
+Service UI is using yarn + webpack to build itself....
 
-`manageiq-ui-service/node_modules/@manageiq/ui-components/dist/js/ui-components.js`
-
+TODO
+```
 and then `yarn run build` needs to happen so that the file ends up as a part of `manageiq/public/ui/service/js/app-$HASH.js` (and `../index.html` is updated - the app.css hash *will* also change in there so need to make sure the referenced file exists).
 ```
