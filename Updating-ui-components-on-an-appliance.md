@@ -112,7 +112,9 @@ bundle exec rake evm:restart
 
 Service UI is using yarn + webpack to build itself....
 
-TODO
 ```
-and then `yarn run build` needs to happen so that the file ends up as a part of `manageiq/public/ui/service/js/app-$HASH.js` (and `../index.html` is updated - the app.css hash *will* also change in there so need to make sure the referenced file exists).
+cd manageiq-ui-service/
+yarn run build
 ```
+
+This will output the files to `../manageiq/public/ui/service` (the right files are (under that dir) `/js/app-$HASH.js`, `/css/app-$HASH.css` and `/index.html`) .. which needs to end up in `manageiq/public/ui/service`. (Meaning if your `manageiq` and `manageqiq-ui-service` exist under the same parent dir, just `yarn run build` will work. Otherwise it will create an otherwise empty `../manageiq` which needs to merged with the right one.
