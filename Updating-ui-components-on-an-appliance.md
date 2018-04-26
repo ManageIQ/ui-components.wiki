@@ -117,4 +117,4 @@ cd manageiq-ui-service/
 yarn run build
 ```
 
-This will output the files to `../manageiq/public/ui/service` (the right files are (under that dir) `/js/app-$HASH.js`, `/css/app-$HASH.css` and `/index.html`) .. which needs to end up in `manageiq/public/ui/service`. (Meaning if your `manageiq` and `manageqiq-ui-service` exist under the same parent dir, just `yarn run build` will work. Otherwise it will create an otherwise empty `../manageiq` which needs to merged with the right one.
+This will output the files to `../manageiq/public/ui/service` (the right files are (under that dir) `/js/app-$HASH.js`, `/css/app-$HASH.css` and `/index.html`) .. which needs to end up in `manageiq/public/ui/service`. (Meaning if your `manageiq` and `manageqiq-ui-service` exist under the same parent dir, just `yarn run build` will work. Otherwise it will create an otherwise empty `../manageiq` which needs to merged with the right one.)
