@@ -60,7 +60,29 @@ git push upstream --tags
 git branch -D tmp	# clean up
 ```
 
---- 
+---
+
+There's also a script for this (gaprindashvili):
+
+[release-ui-comonents](https://github.com/himdel/dotfiles/blob/master/ManageIQ/release-ui-components)
+
+This one should work 100%, but has several assumptions about your environment:
+
+* there is `$HOME/ui-components` and it's the right repo, clean
+* there's a remote called `upstream` which points to the upstream repo
+* `git branch-name` returns the name of the current git branch ([this](https://github.com/RoadToSoftwareFactory/swi-bin/blob/master/git-branch-name) will work)
+* `git up` updates the current master or gaprindashvili branch to upstream ([this](https://github.com/himdel/dotfiles/blob/master/bin/git-up) will work)
+* `npm login` succeeds, the user has rights to publish in the `@manageiq` npm org
+* `bower` is installed
+* `yarn` is installed
+* `sed` is GNU sed or compatible
+
+
+
+
+
+
+### etc
 
 The `bower version` step is roughly equivalent to:
 
