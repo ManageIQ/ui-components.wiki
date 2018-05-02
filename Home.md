@@ -13,6 +13,9 @@ git push upstream
 git push upstream --tags
 ```
 
+Ops will pick up the new version by itself.
+SUI will need a `yarn add @manageiq/ui-components@(the.new.version)` PR to use the new version.
+
 Master will not work with ui-components older than `1.1.*`.
 
 
