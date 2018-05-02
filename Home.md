@@ -32,7 +32,7 @@ git cherry-pick -x -m1 $MERGE_COMMIT_SHA
 
 Release:
 
-https://github.com/ManageIQ/ui-components/wiki/Releasing-a-new-version
+https://github.com/ManageIQ/ui-components/wiki/Releasing-a-new-version#releasing-both-npm--bower
 
 
 Make ops & sui use the new release:
