@@ -20,6 +20,8 @@ bower install manageiq-ui-components
 yarn run bower-locker lock
 
 # at this point you want to `git add -Ap` and just add the changes to your particular library, and lastUpdated
+
+# please also make sure all manageiq-ui-components references in both bower.json and bower-locker.bower.json are up to date and fix manually if they aren't
 ```
 
 ~~(after https://github.com/ManageIQ/manageiq-ui-classic/pull/2624 is merged)~~.
