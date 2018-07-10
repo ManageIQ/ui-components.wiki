@@ -1,5 +1,7 @@
 Instructions for recompiling assets on ManageIQ gaprindashvili appliances
 
+Please note that these instructions are explicitly **not supported**, follow at your own risk.
+
 These instructions are not for master appliances (missing yarn.lock), or for hammer (missing graphql instructions).
 
 This is needed for any changes more advanced than altering public/custom.css, such as changing our Javascript code, images or css.
