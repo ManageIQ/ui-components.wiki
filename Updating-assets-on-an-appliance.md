@@ -29,13 +29,13 @@ yarn global add bower
 ### npm and bower packages
 
 ```
-# install dependencies for v2v - relevant only for 5.9.3+
+# install dependencies for v2v - relevant only for 5.9.3+, miq_v2v_plugin until 5.9.4
 cd /usr/local/lib/ruby/gems/2.4.0/bundler/gems/manageiq-v2v-*
 yarn
 
 # install dependencies for ui-classic
 cd /usr/local/lib/ruby/gems/2.4.0/bundler/gems/manageiq-ui-classic-*
-bower install -F # not needed for 5.10
+bower install -F # not needed for 5.10+
 yarn
 ```
 
