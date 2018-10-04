@@ -35,7 +35,7 @@ yarn
 
 # install dependencies for ui-classic
 cd /usr/local/lib/ruby/gems/2.4.0/bundler/gems/manageiq-ui-classic-*
-bower install -F
+bower install -F # not needed for 5.10
 yarn
 ```
 
