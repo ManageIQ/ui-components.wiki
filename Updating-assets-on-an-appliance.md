@@ -30,14 +30,16 @@ yarn global add bower
 
 ```
 # install dependencies for v2v - relevant only for 5.9.3+
-cd /opt/rh/cfme-gemset/bundler/gems/miq_v2v_ui_plugin-*   
+cd /usr/local/lib/ruby/gems/2.4.0/bundler/gems/manageiq-v2v-*
 yarn
 
 # install dependencies for ui-classic
-cd /opt/rh/cfme-gemset/bundler/gems/cfme-ui-classic-*
+cd /usr/local/lib/ruby/gems/2.4.0/bundler/gems/manageiq-ui-classic-*
 bower install -F
 yarn
 ```
+
+(on downstream appliance, /opt/rh/cfme-gemset/bundler/gems is the right gems dir, and `cfme-ui-classic-*` instead of `manageiq-ui-classic-*`)
 
 ### Actual asset compilation
 
