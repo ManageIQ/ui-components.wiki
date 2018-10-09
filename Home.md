@@ -18,6 +18,8 @@ Both Ops UI and Service UI will need a `yarn add @manageiq/ui-components` PR to 
 
 Master will not work with ui-components older than `1.1.*`.
 
+(For development, use `yarn build ; yarn link` in ui-components, and `yarn link @manageiq/ui-components` in ui-classic/service. `yarn unlink @manageiq/ui-components ; yarn` when done)
+
 
 ### gaprindashvili
 
