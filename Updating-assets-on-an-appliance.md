@@ -27,21 +27,27 @@ yarn global add bower
 ### npm and bower packages
 
 ```
+# downstream only
+GEMS=/opt/rh/cfme-gemset/bundler/gems/
+
+# upstream only
+GEMS=/usr/local/lib/ruby/gems/2.4.0/bundler/gems/
+
 # install dependencies for v2v - relevant only for 5.9.3+, miq_v2v_plugin until 5.9.4 (gaprindashvili 5)
-cd /usr/local/lib/ruby/gems/2.4.0/bundler/gems/manageiq-v2v-*
+cd $GEMS/manageiq-v2v-*
 yarn
 
 # install dependencies for manageiq-graphql - hammer+ only
-cd /usr/local/lib/ruby/gems/2.4.0/bundler/gems/manageiq-graphql*
+cd $GEMS/manageiq-graphql-*
 yarn
 
 # install dependencies for ui-classic
-cd /usr/local/lib/ruby/gems/2.4.0/bundler/gems/manageiq-ui-classic-*
-bower install -F # not needed for 5.10+ (hammer+)
+cd $GEMS/manageiq-ui-classic-*
+bower install -F # gaprindashvili only
 yarn
 ```
 
-(on downstream appliance, /opt/rh/cfme-gemset/bundler/gems is the right gems dir, and `cfme-ui-classic-*` instead of `manageiq-ui-classic-*`)
+(on downstream appliance, use `cfme-ui-classic-*` instead of `manageiq-ui-classic-*`)
 
 ### Actual asset compilation
 
