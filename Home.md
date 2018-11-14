@@ -11,6 +11,7 @@ npm version patch
 npm publish
 git push upstream
 git push upstream --tags
+backport-ui-components.hammer 1.2.3  # the new version, https://github.com/himdel/dotfiles/tree/master/ManageIQ
 ```
 
 Both Ops UI and Service UI will need a `yarn add @manageiq/ui-components` PR to use the new version.
