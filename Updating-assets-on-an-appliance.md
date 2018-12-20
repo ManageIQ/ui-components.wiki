@@ -41,6 +41,10 @@ yarn
 cd $GEMS/manageiq-graphql-*
 yarn
 
+# cfme-providers* for downstream
+cd $GEMS/manageiq-providers-nuage-*
+yarn
+
 # install dependencies for ui-classic
 cd $GEMS/manageiq-ui-classic-*
 bower install -F # gaprindashvili only
