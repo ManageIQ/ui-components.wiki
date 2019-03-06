@@ -15,7 +15,8 @@ We do follow semver => to release a new version with only bugfixes, please incre
 npm version patch # can be `minor` or `patch` or `major` or explicitly the new version number
 yarn
 npm publish
-git push upstream master:master
+git push upstream master:master 
+# or git push upstream hammer:hammer
 git push upstream --tags
 ```
 
