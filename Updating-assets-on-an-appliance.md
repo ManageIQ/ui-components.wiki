@@ -1,4 +1,4 @@
-Instructions for recompiling assets on ManageIQ appliances
+Instructions for recompiling assets on ManageIQ appliances. (Older: [gaprindashvili](https://github.com/ManageIQ/ui-components/wiki/%5BGAPRINDASHVILI%5D-Updating-assets-on-an-appliance))
 
 Please note that these instructions are explicitly **not supported**, follow at your own risk.
 
