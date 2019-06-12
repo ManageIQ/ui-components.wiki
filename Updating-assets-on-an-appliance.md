@@ -35,3 +35,17 @@ rake update:yarn
 vmdb
 rake assets:precompile
 ```
+
+## manageiq-ui-service
+
+```
+   dnf -y install bzip2   # needed to unpack phantomjs
+   cd /var/www/miq
+   ln -s vmdb manageiq
+   git clone https://github.com/ManageIQ/manageiq-ui-service.git # this will clone master, not the right version
+   cd manageiq-ui-service
+   yarn
+   yarn run build
+```
+
+(yarn run build outputs to `../manageiq/public/`, so, it really needs to be cloned in `/var/www/miq`, or symlinked right)
