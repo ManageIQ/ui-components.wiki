@@ -14,7 +14,7 @@ This is needed for any changes more advanced than altering `public/custom.css`, 
 curl --silent --location https://dl.yarnpkg.com/rpm/yarn.repo | 
   sudo tee /etc/yum.repos.d/yarn.repo
 curl --silent --location https://rpm.nodesource.com/setup_8.x |
-  bash -
+  bash - # hammer only? downstream 5.11 installs node 10, that's fine too
 dnf -y install yarn
 
 # install build tools
