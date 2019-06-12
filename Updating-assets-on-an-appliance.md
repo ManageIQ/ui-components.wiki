@@ -17,8 +17,8 @@ curl --silent --location https://rpm.nodesource.com/setup_8.x |
   bash -
 yum install yarn
 
-# install gcc and g++
-yum install gcc gcc-c++
+# install build tools
+yum install gcc gcc-c++ make
 ```
 
 ### npm packages for each UI plugin
