@@ -1,4 +1,4 @@
-Instructions for recompiling assets on ManageIQ appliances
+Instructions for recompiling assets on ManageIQ *gaprindashvili* appliances. For other releases, [generic version](https://github.com/ManageIQ/ui-components/wiki/Updating-assets-on-an-appliance).
 
 Please note that these instructions are explicitly **not supported**, follow at your own risk.
 
@@ -20,7 +20,7 @@ yum install yarn
 # install gcc and g++
 yum install gcc gcc-c++
 
-# install bower - gaprindashvili only
+# install bower
 yarn global add bower
 ```
 
@@ -37,17 +37,13 @@ GEMS=/usr/local/lib/ruby/gems/2.4.0/bundler/gems/
 cd $GEMS/manageiq-v2v-*
 yarn
 
-# install dependencies for manageiq-graphql - hammer+ only
-cd $GEMS/manageiq-graphql-*
-yarn
-
 # cfme-providers* for downstream
 cd $GEMS/manageiq-providers-nuage-*
 yarn
 
 # install dependencies for ui-classic
 cd $GEMS/manageiq-ui-classic-*
-bower install -F # gaprindashvili only
+bower install -F
 yarn
 ```
 
