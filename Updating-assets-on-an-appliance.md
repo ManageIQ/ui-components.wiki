@@ -15,10 +15,10 @@ curl --silent --location https://dl.yarnpkg.com/rpm/yarn.repo |
   sudo tee /etc/yum.repos.d/yarn.repo
 curl --silent --location https://rpm.nodesource.com/setup_8.x |
   bash -
-yum install yarn
+dnf -y install yarn
 
 # install build tools
-yum install gcc gcc-c++ make
+dnf -y install gcc gcc-c++ make
 ```
 
 ### npm packages for each UI plugin
