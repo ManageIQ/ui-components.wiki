@@ -1,7 +1,7 @@
 Welcome to the ui-components wiki!
 
 
-### master/hammer
+### master/jansa/ivanchuk/hammer
 
 Release:
 
@@ -17,8 +17,9 @@ backport-ui-components.hammer 1.2.3  # the new version, https://github.com/himde
 Both Ops UI and Service UI will need a `yarn add @manageiq/ui-components` PR to use the new version.
 (Or `yarn add @manageiq/ui-components@${THE_NEW_VERSION}` if you want to be specific.) 
 
-Master will not work with ui-components older than `1.1.*`.
-Any new master releases should use `1.2.*`.
+hammer should use `1.1.*`,
+ivanchuk `1.2.*`,
+master(jansa) should use `1.3.*`.
 
 (For development, use `yarn build ; yarn link` in ui-components, and `yarn link @manageiq/ui-components` in ui-classic/service. `yarn unlink @manageiq/ui-components ; yarn` when done)
 
