@@ -14,7 +14,7 @@ This is needed for any changes more advanced than altering `public/custom.css`, 
 curl --silent --location https://dl.yarnpkg.com/rpm/yarn.repo | 
   sudo tee /etc/yum.repos.d/yarn.repo
 curl --silent --location https://rpm.nodesource.com/setup_8.x |
-  bash - # hammer only? downstream 5.11 installs node 10, that's fine too
+  bash - # hammer only, not needed in ivanchuk+
 dnf -y install yarn
 
 # install build tools
@@ -44,6 +44,7 @@ cd /var/www/miq
 ln -s vmdb manageiq
 git clone https://github.com/ManageIQ/manageiq-ui-service.git # this will clone master, not the right version
 cd manageiq-ui-service
+git checkout ivanchuk-1 # choose the right version
 yarn
 yarn run build
 ```
