@@ -34,6 +34,7 @@ rake update:yarn
 # now, assets can be precompiled
 vmdb
 rake assets:precompile
+rake evm:restart
 ```
 
 ## manageiq-ui-service
